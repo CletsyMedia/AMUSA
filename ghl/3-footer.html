@@ -9,7 +9,13 @@
   .kwf .wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative}
   .kwf .top{display:grid;grid-template-columns:1.1fr 1.4fr;gap:clamp(36px,5vw,80px);padding:clamp(70px,8vw,110px) 0 60px}
   .kwf .logo{display:flex;align-items:center;gap:16px;color:var(--ivory);margin-bottom:26px}
-  .kwf .logo img{height:170px;width:auto;display:block}
+  .kwf .logo img{height:150px;width:auto;display:block}
+  .kwf .logo .det{display:grid;gap:4px}
+  .kwf .logo .det b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:var(--ivory);line-height:1.1}
+  .kwf .logo .det small{font-size:12.5px;font-weight:600;letter-spacing:.6px;color:var(--gold)}
+  .kwf .logo .det small+small{color:var(--mist);font-weight:500}
+  @media(min-width:1700px){.kwf .wrap{max-width:1480px}}
+  @media(max-width:480px){.kwf .logo{flex-direction:column;align-items:flex-start}}
   .kwf .logo .wm{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;letter-spacing:4px;line-height:1}
   .kwf .logo .wm small{display:block;font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:7px;color:var(--gold);margin-top:8px}
   .kwf .lead{max-width:44ch;margin-bottom:30px;color:#B7C1BC}
@@ -33,7 +39,7 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <div class="logo"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/kwc-logo.png" alt="KW &amp; Co Law Firm" width="428" height="418"></div>
+        <div class="logo"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/kwc-logo.png" alt="KW &amp; Co Law Firm" width="428" height="418"><span class="det"><b>Kehinde Wilkey &amp; Co</b><small>Legal Practitioners &amp; Consultants</small><small>Abuja, Nigeria · Est. 2017</small></span></div>
         <p class="lead">Trusted legal counsel for individuals, businesses and international clients. Visit our chambers in Abuja or book a free consultation.</p>
         <div class="rows">
           <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Our chambers</b>Suite 008/009 Trinity House, Plot 943 Cadastral Zone B06, behind the Ministry of Works, Mabushi, Abuja, FCT</div></div>

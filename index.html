@@ -23,6 +23,13 @@
   .kwh .bar .in{max-width:1280px;margin:0 auto;padding:6px 28px;display:flex;align-items:center;gap:22px}
   .kwh .logo{display:flex;align-items:center;gap:14px;margin-right:auto;color:var(--ivory)}
   .kwh .logo img{height:74px;width:auto;display:block}
+  .kwh .logo .det{display:grid;gap:2px;padding-left:16px;border-left:1px solid rgba(198,164,106,.35)}
+  .kwh .logo .det b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;letter-spacing:.5px;color:var(--ivory);line-height:1.1}
+  .kwh .logo .det small{font-size:11.5px;font-weight:600;letter-spacing:.6px;color:var(--gold)}
+  .kwh .logo .det small+small{color:var(--mist);font-weight:500}
+  @media(min-width:1061px) and (max-width:1300px){.kwh .logo .det{display:none}}
+  @media(min-width:1700px){.kwh .bar .in,.kwh .util .in{max-width:1480px}}
+  @media(min-width:2200px){.kwh .bar .in,.kwh .util .in{max-width:1680px}}
   .kwh .logo .wm{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;letter-spacing:3px;line-height:1}
   .kwh .logo .wm small{display:block;font-family:'Manrope',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:6px;color:var(--gold);margin-top:7px}
   .kwh nav{display:flex;gap:2px}
@@ -49,7 +56,8 @@
     .kwh .drawer a.l{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ivory);padding:12px 0;border-bottom:1px solid rgba(198,164,106,.15)}
     .kwh .drawer .cta{justify-content:center;margin-top:18px}
   }
-  @media(max-width:420px){.kwh .logo img{height:58px}.kwh .util .grp{gap:14px}}
+  @media(max-width:420px){.kwh .logo img{height:54px}.kwh .logo{gap:10px}.kwh .logo .det{padding-left:10px}.kwh .logo .det b{font-size:15.5px;white-space:nowrap}.kwh .logo .det small{font-size:10px}.kwh .logo .det small+small{display:none}.kwh .util .grp{gap:14px}}
+  @media(max-width:340px){.kwh .logo .det{display:none}}
   @media(prefers-reduced-motion:reduce){.kwh *{transition:none!important;animation:none!important}}
 </style>
 <header class="kwh" id="kwhHeader">
@@ -64,7 +72,7 @@
     </div>
   </div></div>
   <div class="bar" id="kwhBar"><div class="in">
-    <a class="logo" href="#top" aria-label="KW &amp; Co Law Firm, home"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/kwc-logo-header.png" alt="KW &amp; Co Law Firm" width="269" height="220"></a>
+    <a class="logo" href="#top" aria-label="KW &amp; Co Law Firm, home"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/kwc-logo-header.png" alt="KW &amp; Co Law Firm" width="269" height="220"><span class="det"><b>Kehinde Wilkey &amp; Co</b><small>Legal Practitioners &amp; Consultants</small><small>Abuja, Nigeria · Est. 2017</small></span></a>
     <nav aria-label="Main">
       <a href="#about">About</a><a href="#practice">Practice areas</a><a href="#team">Our lawyers</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
     </nav>
@@ -120,6 +128,9 @@
   .kw .orn{display:flex;align-items:center;gap:14px;color:var(--gold)}
   .kw .orn::before,.kw .orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .kw .orn i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+  @media(min-width:1700px){.kw{font-size:17.5px}.kw .wrap{max-width:1480px}.kw .lede{font-size:19.5px}}
+  @media(min-width:2200px){.kw{font-size:18.5px}.kw .wrap{max-width:1680px}}
+  @media(max-width:600px){.kw .wrap{padding:0 20px}}
   @media(prefers-reduced-motion:reduce){.kw *{animation:none!important;transition:none!important}.kw .rv{opacity:1;transform:none}}
 </style>
 
@@ -127,8 +138,8 @@
 
 <!-- HERO -->
 <style>
-  .kw .hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:center;overflow:hidden;padding:clamp(60px,7vw,100px) 0}
-  .kw .hero .bgimg{position:absolute;inset:-6% 0 0 0;background:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/columns.jpg') center 30%/cover;opacity:.2;filter:grayscale(.4) sepia(.35);transform:scale(1.08);animation:kwZoom 14s ease-out forwards}
+  .kw .hero{position:relative;min-height:min(calc(100vh - 110px),940px);display:flex;align-items:center;overflow:hidden;padding:clamp(60px,7vw,100px) 0}
+  .kw .hero .bgimg{position:absolute;inset:-6% 0 0 0;background:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/columns.jpg') center 30%/cover;opacity:.2;filter:grayscale(.4) sepia(.35);transform:scale(1.08);animation:kwZoom 14s ease-out forwards}
   @keyframes kwZoom{to{transform:scale(1)}}
   .kw .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 75% 45%,rgba(198,164,106,.18),transparent 65%),linear-gradient(90deg,var(--bg) 18%,rgba(12,23,20,.6) 55%,rgba(12,23,20,.85)),linear-gradient(0deg,var(--bg),transparent 30%)}
   .kw .hero .rings{position:absolute;right:-180px;top:50%;width:980px;height:980px;transform:translateY(-50%);z-index:1;opacity:.55}
@@ -158,7 +169,7 @@
   .kw .hero .ld{opacity:0;transform:translateY(22px);animation:kwUp 1s cubic-bezier(.2,.7,.2,1) forwards}
   .kw .hero .ld:nth-child(2){animation-delay:.15s}.kw .hero .ld:nth-child(3){animation-delay:.3s}.kw .hero .ld:nth-child(4){animation-delay:.45s}.kw .hero .ld:nth-child(5){animation-delay:.6s}
   @keyframes kwUp{to{opacity:1;transform:none}}
-  @media(max-width:960px){.kw .hero .wrap{grid-template-columns:1fr}.kw .arch{width:min(82%,360px);margin-top:20px}.kw .seal{right:-20px;width:110px;height:110px}.kw .hero .rings{right:-420px;opacity:.35}}
+  @media(max-width:960px){.kw .hero{min-height:0}.kw .hero .wrap{grid-template-columns:1fr}.kw .arch{width:min(82%,360px);margin-top:20px}.kw .seal{right:-20px;width:110px;height:110px}.kw .hero .rings{right:-420px;opacity:.35}}
   @media(max-width:560px){.kw .stats{grid-template-columns:1fr 1fr;width:100%}.kw .hero .acts .btn{width:100%}.kw .seal{display:none}}
 </style>
 <section class="hero" aria-label="Introduction">
@@ -182,8 +193,8 @@
     </div>
     <div class="arch">
       <div class="outline" aria-hidden="true"></div>
-      <div class="frame"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/justice.jpg" alt="Bronze statue of Lady Justice holding the scales"></div>
-      <div class="gem"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/kwc-logo-header.png" alt="" width="269" height="220"></div>
+      <div class="frame"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/justice.jpg" alt="Bronze statue of Lady Justice holding the scales"></div>
+      <div class="gem"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/kwc-logo-header.png" alt="" width="269" height="220"></div>
       <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="kwSealP" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#kwSealP" textLength="296" lengthAdjust="spacing">KW &amp; CO LAW FIRM • ABUJA • EST. 2017 •</textPath></text></svg>
         <b>KW</b>
@@ -232,8 +243,8 @@
   <div class="wrap">
     <div class="col rv">
       <div class="frm" aria-hidden="true"></div>
-      <div class="a"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/books.jpg" alt="Shelves of leather bound law books" loading="lazy"></div>
-      <div class="b"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/signing.jpg" alt="A pen signing a legal agreement" loading="lazy"></div>
+      <div class="a"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/books.jpg" alt="Shelves of leather bound law books" loading="lazy"></div>
+      <div class="b"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/signing.jpg" alt="A pen signing a legal agreement" loading="lazy"></div>
       <div class="badge"><b>Since 2017</b><span>Serving local and international clients</span></div>
     </div>
     <div class="txt rv d1">
@@ -270,9 +281,9 @@
 </style>
 <section class="hl" aria-label="How we help">
   <div class="wrap grid">
-    <div class="it rv"><div class="ic" style="--m:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/litigition-law.svg')"></div><h3>Litigation and disputes</h3><p>Firm, well prepared representation in civil and criminal matters, from the first filing to final judgment.</p></div>
-    <div class="it rv d1"><div class="ic" style="--m:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/contract-review-and-drafting-law.svg')"></div><h3>Contracts and drafting</h3><p>Agreements, due diligence and legislative drafting that protect your interests before problems start.</p></div>
-    <div class="it rv d2"><div class="ic" style="--m:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/general-legal-advice.svg')"></div><h3>Clear legal advice</h3><p>Plain answers on where you stand, what your options are, and what each will cost, before you commit.</p></div>
+    <div class="it rv"><div class="ic" style="--m:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/litigition-law.svg')"></div><h3>Litigation and disputes</h3><p>Firm, well prepared representation in civil and criminal matters, from the first filing to final judgment.</p></div>
+    <div class="it rv d1"><div class="ic" style="--m:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/contract-review-and-drafting-law.svg')"></div><h3>Contracts and drafting</h3><p>Agreements, due diligence and legislative drafting that protect your interests before problems start.</p></div>
+    <div class="it rv d2"><div class="ic" style="--m:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/general-legal-advice.svg')"></div><h3>Clear legal advice</h3><p>Plain answers on where you stand, what your options are, and what each will cost, before you commit.</p></div>
   </div>
 </section>
 
@@ -345,7 +356,7 @@
 </style>
 <section class="band why">
   <div class="wrap">
-    <figure class="pic rv"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/chess.jpg" alt="Chess pieces on a board, a symbol of legal strategy" loading="lazy"><figcaption>Every move considered. Every outcome planned for.</figcaption></figure>
+    <figure class="pic rv"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/chess.jpg" alt="Chess pieces on a board, a symbol of legal strategy" loading="lazy"><figcaption>Every move considered. Every outcome planned for.</figcaption></figure>
     <div class="rv d1">
       <div class="kick">Why KW &amp; Co</div>
       <h2>Why clients trust us with what matters</h2>
@@ -363,16 +374,23 @@
 <style>
   .kw .team-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:54px}
   .kw .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .kw .law{position:relative;border-radius:22px;padding:34px 30px 30px;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid rgba(198,164,106,.16);display:flex;flex-direction:column;transition:border-color .4s,transform .45s}
+  .kw .law{position:relative;border-radius:22px;padding:0 0 28px;overflow:hidden;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid rgba(198,164,106,.16);display:flex;flex-direction:column;transition:border-color .4s,transform .45s}
   .kw .law:hover{border-color:rgba(198,164,106,.45);transform:translateY(-4px)}
-  .kw .law .plq{display:flex;align-items:center;gap:18px;margin-bottom:22px}
-  .kw .law .mono{position:relative;width:76px;height:76px;flex:none;display:grid;place-items:center}
-  .kw .law .mono::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);transform:rotate(45deg);transition:transform .6s}
+  .kw .law>*:not(.ph){margin-left:28px;margin-right:28px}
+  .kw .law .ph{position:relative;aspect-ratio:4/4.3;background:radial-gradient(circle at 50% 35%,#1E3A31,#0F1D19);margin-bottom:26px}
+  .kw .law .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.9) contrast(1.03);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .kw .law:hover .ph img{transform:scale(1.05)}
+  .kw .law .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,30,26,.95));pointer-events:none}
+  .kw .law .ph .mono{position:absolute;left:22px;bottom:-30px;z-index:2;background:var(--bg2);border-radius:50%}
+  .kw .law .ph.nf .mono{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%) scale(1.5);background:none}
+  .kw .law .plq{margin-bottom:16px;padding-top:24px}.kw .law .ph.nf+.plq{padding-top:0}
+  .kw .law .mono{width:76px;height:76px;flex:none;display:grid;place-items:center}
+  .kw .law .mono::before{content:"";position:absolute;inset:10px;border:1px solid var(--gold);background:var(--bg2);transform:rotate(45deg);transition:transform .6s}
   .kw .law:hover .mono::before{transform:rotate(225deg)}
   .kw .law .mono b{position:relative;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;color:var(--gold2)}
   .kw .law h3{font-size:27px;color:#fff}
   .kw .law .role{color:var(--gold);font-weight:600;font-size:13.5px;margin-top:4px}
-  .kw .law .tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+  .kw .law .tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 28px 18px}
   .kw .law .tags span{font-size:12.5px;font-weight:600;color:#D6DAD4;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
   .kw .law .sum{color:var(--mist);font-size:15px}
   .kw .law details{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
@@ -381,8 +399,8 @@
   .kw .law summary::after{content:"+";font-size:22px;font-weight:400;transition:transform .35s}
   .kw .law details[open] summary::after{transform:rotate(45deg)}
   .kw .law details p{color:var(--mist);font-size:14.5px;margin-top:8px;animation:kwFade .5s ease}
-  @media(max-width:1000px){.kw .team{grid-template-columns:1fr 1fr}}
-  @media(max-width:680px){.kw .team{grid-template-columns:1fr}}
+  @media(max-width:1000px){.kw .team{grid-template-columns:1fr 1fr}.kw .team .law:last-child{grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center;width:100%}}
+  @media(max-width:680px){.kw .team{grid-template-columns:1fr}.kw .team .law:last-child{max-width:none}}
 </style>
 <section class="band" id="team">
   <div class="wrap">
@@ -392,19 +410,19 @@
     </div>
     <div class="team">
       <article class="law rv">
-        <div class="plq"><div class="mono"><b>EK</b></div><div><h3>Eytuoyo Kehinde Wilkey</h3><div class="role">Principal Partner</div></div></div>
+        <div class="ph"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea069cd1cb5d678d4d.jpeg" alt="Eytuoyo Kehinde Wilkey" loading="lazy" onerror="this.parentNode.classList.add('nf');this.remove()"><span class="mono"><b>EK</b></span></div><div class="plq"><div><h3>Eytuoyo Kehinde Wilkey</h3><div class="role">Principal Partner</div></div></div>
         <div class="tags"><span>Commercial law</span><span>Litigation</span><span>Taxation</span><span>IP</span></div>
         <p class="sum">Over 10 years advising high net worth individuals, corporate organisations, embassies and oil and gas companies.</p>
         <details><summary>Read full profile</summary><p>LL.B, Kwame Nkrumah University of Science and Technology, Kumasi (2008). Called to the Nigerian Bar after the Nigerian Law School, Abuja (2010). Formerly an Associate at Kanu G. Agabi SAN &amp; Associates and with Babajide Koku &amp; Co. His practice spans commercial law, litigation, corporate law, taxation, dispute resolution, intellectual property, due diligence, trademark registration and property management. He also volunteers with foundations that help less privileged people gain access to education.</p></details>
       </article>
       <article class="law rv d1">
-        <div class="plq"><div class="mono"><b>TA</b></div><div><h3>Teresa Achi Aboh</h3><div class="role">Counsel</div></div></div>
+        <div class="ph"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea4325e196a8534069.jpeg" alt="Teresa Achi Aboh" loading="lazy" onerror="this.parentNode.classList.add('nf');this.remove()"><span class="mono"><b>TA</b></span></div><div class="plq"><div><h3>Teresa Achi Aboh</h3><div class="role">Counsel</div></div></div>
         <div class="tags"><span>Litigation</span><span>Dispute resolution</span><span>Property law</span></div>
         <p class="sum">Over 10 years of practice with a focus on international commercial law. Currently Head of Legal at Arila Business Management Ltd.</p>
         <details><summary>Read full profile</summary><p>Called to the Nigerian Bar in 2015. Bachelor of Law from the University of Wales, Cardiff and Master's degree from the University of Surrey, Guildford, United Kingdom. Previously a legal assistant at Prowess Energy Ltd, advising on and reviewing major contracts, and legal counsel at O.J Aboje &amp; Co.</p></details>
       </article>
       <article class="law rv d2">
-        <div class="plq"><div class="mono"><b>NA</b></div><div><h3>Nnamdi Anierobi</h3><div class="role">Counsel</div></div></div>
+        <div class="ph"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/bf09f6b0-9d1c-4302-b1b1-9f07c581f17f.png" alt="Nnamdi Anierobi" loading="lazy" onerror="this.parentNode.classList.add('nf');this.remove()"><span class="mono"><b>NA</b></span></div><div class="plq"><div><h3>Nnamdi Anierobi</h3><div class="role">Counsel</div></div></div>
         <div class="tags"><span>Transport</span><span>Maritime</span><span>Corporate</span><span>Infrastructure</span></div>
         <p class="sum">Admitted to the Nigerian Bar in 2009, with deep experience in maritime litigation and regulatory work.</p>
         <details><summary>Read full profile</summary><p>LLB, London South Bank University (2007). Advises on transport, corporate, infrastructure and telecommunications matters, including due diligence, contract review and work with regulators. Handled ferry and charter operator licensing for the Lagos State Waterways Authority, and served on secondment as an attorney with Oando Energy Resources Plc, managing compliance, asset registers and title perfection.</p></details>
@@ -444,7 +462,7 @@
 <!-- TESTIMONIALS -->
 <style>
   .kw .tst{background:var(--bg);overflow:hidden}
-  .kw .tst::before{content:"";position:absolute;inset:0;background:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/books.jpg') center/cover;opacity:.06;filter:grayscale(1)}
+  .kw .tst::before{content:"";position:absolute;inset:0;background:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/books.jpg') center/cover;opacity:.06;filter:grayscale(1)}
   .kw .tst .wrap{position:relative;text-align:center;max-width:960px}
   .kw .tst .qm{font-family:'Cormorant Garamond',serif;font-size:120px;line-height:.7;height:64px;color:var(--gold);margin-bottom:18px}
   .kw .tst .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -524,7 +542,7 @@
 <!-- CONSULTATION FORM -->
 <style>
   .kw .con{background:var(--bg2);border-top:1px solid var(--line);overflow:hidden}
-  .kw .con::before{content:"";position:absolute;inset:0;background:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/columns.jpg') center/cover;opacity:.08;filter:grayscale(1)}
+  .kw .con::before{content:"";position:absolute;inset:0;background:url('https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/columns.jpg') center/cover;opacity:.08;filter:grayscale(1)}
   .kw .con .wrap{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,90px);align-items:start}
   .kw .con .info h2{margin-bottom:18px}
   .kw .con .perks{list-style:none;margin:30px 0 34px;display:grid;gap:14px}
@@ -703,7 +721,13 @@
   .kwf .wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative}
   .kwf .top{display:grid;grid-template-columns:1.1fr 1.4fr;gap:clamp(36px,5vw,80px);padding:clamp(70px,8vw,110px) 0 60px}
   .kwf .logo{display:flex;align-items:center;gap:16px;color:var(--ivory);margin-bottom:26px}
-  .kwf .logo img{height:170px;width:auto;display:block}
+  .kwf .logo img{height:150px;width:auto;display:block}
+  .kwf .logo .det{display:grid;gap:4px}
+  .kwf .logo .det b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:var(--ivory);line-height:1.1}
+  .kwf .logo .det small{font-size:12.5px;font-weight:600;letter-spacing:.6px;color:var(--gold)}
+  .kwf .logo .det small+small{color:var(--mist);font-weight:500}
+  @media(min-width:1700px){.kwf .wrap{max-width:1480px}}
+  @media(max-width:480px){.kwf .logo{flex-direction:column;align-items:flex-start}}
   .kwf .logo .wm{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;letter-spacing:4px;line-height:1}
   .kwf .logo .wm small{display:block;font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:7px;color:var(--gold);margin-top:8px}
   .kwf .lead{max-width:44ch;margin-bottom:30px;color:#B7C1BC}
@@ -727,7 +751,7 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <div class="logo"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@kwc-preview/assets/kwc-logo.png" alt="KW &amp; Co Law Firm" width="428" height="418"></div>
+        <div class="logo"><img src="https://cdn.jsdelivr.net/gh/CletsyMedia/AMUSA@5dddf331221e7069b9ae7167196b10743047b28c/assets/kwc-logo.png" alt="KW &amp; Co Law Firm" width="428" height="418"><span class="det"><b>Kehinde Wilkey &amp; Co</b><small>Legal Practitioners &amp; Consultants</small><small>Abuja, Nigeria · Est. 2017</small></span></div>
         <p class="lead">Trusted legal counsel for individuals, businesses and international clients. Visit our chambers in Abuja or book a free consultation.</p>
         <div class="rows">
           <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Our chambers</b>Suite 008/009 Trinity House, Plot 943 Cadastral Zone B06, behind the Ministry of Works, Mabushi, Abuja, FCT</div></div>
