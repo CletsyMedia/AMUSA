@@ -1,0 +1,100 @@
+<!-- KW & Co | 3 of 3 | paste into: Page Settings > Tracking Code > FOOTER -->
+<script>/* header */(function(){var tries=0;function run(){if(!document.querySelector('#kwhHeader')){if(tries++<200)return setTimeout(run,50);return}
+
+(function(){
+  var done=false;
+  function init(){
+    var h=document.getElementById('kwhHeader');
+    if(!h)return;
+    if(!document.body){return setTimeout(init,30)}
+    /* if GHL placed this code in the page head (tracking code), move the header to the top of the page */
+    if(false&&h.closest('head')){document.body.insertBefore(h,document.body.firstChild);h.querySelectorAll('style').forEach(function(st){document.head.appendChild(st)})}
+    if(done)return;done=true;
+    var b=document.getElementById('kwhBurger'),bar=document.getElementById('kwhBar'),util=h.querySelector('.util');
+    b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+    h.querySelectorAll('.drawer a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+    var onS=function(){var f=window.scrollY>util.offsetHeight+80;if(f!==bar.classList.contains('fx')){h.style.minHeight=f?h.offsetHeight+'px':'';bar.classList.toggle('fx',f)}};
+    window.addEventListener('scroll',onS,{passive:true});onS();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
+<script>/* body */(function(){var tries=0;function run(){if(!document.querySelector('.kw')){if(tries++<200)return setTimeout(run,50);return}
+
+{
+  const root=document.querySelector('.kw');
+  const I={
+    corp:'<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"/>',
+    lit:'<path d="m14 5 5 5M11 8l5 5M4 20l7-7M12 4l8 8-3 3-8-8z"/><path d="M3 21h8"/>',
+    garn:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 6V4h10v2"/>',
+    ip:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+    draft:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/><path d="m16 20 4-4-2-2-4 4v2z"/>',
+    prop:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/>',
+    tm:'<circle cx="12" cy="12" r="9"/><path d="M8 9h5M10.5 9v6M14 15V9l1.5 3L17 9v6"/>',
+    wind:'<path d="M4 4v16h16"/><path d="m7 9 4 4 3-3 5 5"/><path d="M19 11v4h-4"/>',
+    search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/>',
+    rent:'<path d="M3 21V10l9-6 9 6v11"/><circle cx="12" cy="14" r="2.5"/><path d="M12 16.5V21M12 19h2"/>'
+  };
+  const areas=[
+    ['Corporate law and due diligence','corp','Company formation, governance and investor due diligence, so your business decisions stand on solid ground.',['Company registration and restructuring','Shareholder and joint venture agreements','Due diligence for investments and acquisitions','Regulatory compliance advice']],
+    ['Civil and criminal litigation','lit','Strong, prepared representation in civil disputes and criminal matters, from the first filing to judgment.',['Commercial and contract disputes','Criminal defence and bail applications','Appeals and enforcement of judgments','Alternative dispute resolution']],
+    ['Garnishee proceedings','garn','Turning a judgment into real recovery by attaching debts and funds held by third parties.',['Garnishee applications and orders','Recovery against bank accounts','Enforcement strategy after judgment']],
+    ['Intellectual property','ip','Protecting the ideas, brands and creative work that give your business its value.',['Copyright and design protection','Infringement claims and defence','Licensing and IP agreements']],
+    ['Legislative drafting and advice','draft','Clear, precise drafting of bills, regulations and policies, with advice on how new laws affect you.',['Bills, regulations and bye laws','Policy documents and memoranda','Legislative impact advice']],
+    ['Property and real estate','prop','Acquisitions, leases, title documents and property management that protect your investment.',['Purchase and sale agreements','Leases and tenancy documentation','Title perfection and governor\'s consent','Property management advice']],
+    ['Trademarks and patents','tm','Registration, renewal and enforcement so your name and inventions stay yours.',['Trademark searches and registration','Patent applications','Renewals, oppositions and enforcement']],
+    ['Winding up','wind','Guiding companies, creditors and shareholders through winding up and liquidation, correctly and with care.',['Voluntary and court ordered winding up','Creditor claims','Liquidation procedures and filings']],
+    ['Legal searches','search','Thorough searches at the corporate registry, land registries and courts before you buy, invest or sign.',['Corporate Affairs Commission searches','Land registry and title searches','Litigation and court record searches']],
+    ['Recovery of rent','rent','Firm, lawful recovery of rent arrears and possession for landlords and property managers.',['Demand letters and notices to quit','Recovery of premises proceedings','Arrears recovery and settlements']]
+  ];
+  const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
+  const grid=document.getElementById('kwGrid');
+  grid.innerHTML=areas.map((a,i)=>'<button class="card rv'+(i%5?' d'+Math.min(3,i%5):'')+'" data-i="'+i+'">'+ic(a[1])+'<h3>'+a[0]+'</h3><p>'+a[2]+'</p><span class="more">View details</span></button>').join('');
+  grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
+  const dlg=document.getElementById('kwDlg'),sel=document.getElementById('kwArea');
+  if(sel)sel.insertAdjacentHTML('beforeend',areas.map(a=>'<option>'+a[0]+'</option>').join('')+'<option>Something else</option>');
+  let cur=0;
+  grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;cur=+c.dataset.i;const a=areas[cur];
+    document.getElementById('kwDlgT').textContent=a[0];document.getElementById('kwDlgP').textContent=a[2];
+    document.getElementById('kwDlgL').innerHTML=a[3].map(x=>'<li>'+x+'</li>').join('');
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+  document.getElementById('kwDlgX').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  document.getElementById('kwDlgC').addEventListener('click',()=>{if(sel){sel.value=areas[cur][0];sel.closest('.f').classList.remove('bad')}dlg.close&&dlg.close()});
+  const mq=document.getElementById('kwMq');const words=areas.map(a=>'<span>'+a[0]+'</span>').join('');mq.innerHTML=words+words;
+  root.querySelectorAll('[data-tabs]').forEach(t=>{const tabs=[...t.querySelectorAll('[role=tab]')];const pick=k=>tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===k);b.tabIndex=j===k?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=j!==k});
+    tabs.forEach((b,k)=>{b.addEventListener('click',()=>pick(k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();pick(n)}})})});
+  const rail=document.getElementById('kwRail'),dots=[...document.querySelectorAll('#kwDots i')];
+  const go=d=>rail.scrollBy({left:rail.clientWidth*d,behavior:'smooth'});
+  root.querySelectorAll('.tst .ctl button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  rail.addEventListener('scroll',()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
+  const run=el=>{const to=+el.dataset.count,from=to>1000?to-40:0,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1600),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=v+(el.dataset.suf||'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce)setTimeout(()=>root.querySelectorAll('[data-count]').forEach(run),700);
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
+  root.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+  const form=document.getElementById('kwForm'),box=document.getElementById('kwFm');
+  if(form){
+  const need=[['kwName',v=>v.trim().length>1],['kwPhone',v=>v.replace(/\D/g,'').length>=7],['kwEmail',v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],['kwArea',v=>!!v],['kwMsg',v=>v.trim().length>3]];
+  need.forEach(([id])=>document.getElementById(id).addEventListener('input',e=>e.target.closest('.f').classList.remove('bad')));
+  form.addEventListener('submit',e=>{e.preventDefault();let first=null;
+    need.forEach(([id,ok])=>{const el=document.getElementById(id),f=el.closest('.f'),good=ok(el.value);f.classList.toggle('bad',!good);if(!good&&!first)first=el});
+    const ag=document.getElementById('kwAgree');document.getElementById('kwAgreeF').classList.toggle('bad',!ag.checked);if(!ag.checked&&!first)first=ag;
+    if(first){first.focus();return}
+    const g=id=>document.getElementById(id).value.trim(),via=form.querySelector('input[name=via]:checked').value;
+    const msg='Consultation request (website)\nName: '+g('kwName')+'\nPhone: '+g('kwPhone')+(g('kwEmail')?'\nEmail: '+g('kwEmail'):'')+'\nPractice area: '+g('kwArea')+'\nPreferred contact: '+via+'\n\n'+g('kwMsg');
+    const wa='https://wa.me/2349035117798?text='+encodeURIComponent(msg),ml='mailto:info@kwclp.com?subject='+encodeURIComponent('Consultation request: '+g('kwArea'))+'&body='+encodeURIComponent(msg);
+    document.getElementById('kwOkWa').href=wa;document.getElementById('kwOkMail').href=ml;
+    box.classList.add('sent');box.scrollIntoView({behavior:'smooth',block:'center'});
+    try{window.open(wa,'_blank','noopener')}catch(err){}
+  });
+  }
+}
+
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
+<script>/* footer */(function(){var tries=0;function run(){if(!document.querySelector('.kwf')){if(tries++<200)return setTimeout(run,50);return}
+{const y=document.getElementById('kwfYear');if(y)y.textContent=new Date().getFullYear()}
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
+<script>/* re-run the image fallback for any photo that failed before scripts loaded */(function(){function chk(){document.querySelectorAll('img[data-alt],img[onerror]').forEach(function(i){if(i.complete&&i.naturalWidth===0&&window.kwImgFail)window.kwImgFail(i)})}if(document.readyState==='complete')chk();else window.addEventListener('load',chk);setTimeout(chk,2500)})();</script>
