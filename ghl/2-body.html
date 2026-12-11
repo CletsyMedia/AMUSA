@@ -489,6 +489,7 @@
   .kw .fm .agree{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--mist);margin:6px 0 22px;cursor:pointer}
   .kw .fm .agree input{width:20px;height:20px;padding:0;flex:none;margin-top:1px;border-radius:6px;accent-color:#C6A46A;appearance:auto;-webkit-appearance:checkbox}
   .kw .fm .go{width:100%}
+  .kw .fm iframe{width:100%;min-height:620px;border:0;border-radius:14px;background:transparent}
   .kw .fm .ok{display:none;text-align:center;padding:30px 6px}
   .kw .fm.sent form{display:none}.kw .fm.sent .ok{display:block;animation:kwPop .5s ease}
   .kw .fm .ok .tick{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center}
@@ -515,6 +516,7 @@
       </div>
     </div>
     <div class="fm rv d1" id="kwFm">
+      <!-- ===== FORM START: to use a GoHighLevel form, delete everything from FORM START to FORM END and paste your GHL form embed code here (Sites > Forms > your form > Integrate > Embed). ===== -->
       <form id="kwForm" novalidate>
         <h3>Request a free consultation</h3>
         <p class="sub">It takes about a minute. Fields marked with a star are required.</p>
@@ -544,6 +546,7 @@
         <p id="kwOkTxt">We opened WhatsApp with your details. Press send there and a lawyer will reply shortly.</p>
         <div class="acts"><a class="btn btn-gold" id="kwOkWa" href="#" target="_blank" rel="noopener">Open WhatsApp</a><a class="btn btn-line" id="kwOkMail" href="#">Send by email</a></div>
       </div>
+      <!-- ===== FORM END ===== -->
     </div>
   </div>
 </section>
@@ -581,7 +584,7 @@
   grid.innerHTML=areas.map((a,i)=>'<button class="card rv'+(i%5?' d'+Math.min(3,i%5):'')+'" data-i="'+i+'">'+ic(a[1])+'<h3>'+a[0]+'</h3><p>'+a[2]+'</p><span class="more">View details</span></button>').join('');
   grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
   const dlg=document.getElementById('kwDlg'),sel=document.getElementById('kwArea');
-  sel.insertAdjacentHTML('beforeend',areas.map(a=>'<option>'+a[0]+'</option>').join('')+'<option>Something else</option>');
+  if(sel)sel.insertAdjacentHTML('beforeend',areas.map(a=>'<option>'+a[0]+'</option>').join('')+'<option>Something else</option>');
   let cur=0;
   grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;cur=+c.dataset.i;const a=areas[cur];
     document.getElementById('kwDlgT').textContent=a[0];document.getElementById('kwDlgP').textContent=a[2];
@@ -589,7 +592,7 @@
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
   document.getElementById('kwDlgX').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-  document.getElementById('kwDlgC').addEventListener('click',()=>{sel.value=areas[cur][0];sel.closest('.f').classList.remove('bad');dlg.close&&dlg.close()});
+  document.getElementById('kwDlgC').addEventListener('click',()=>{if(sel){sel.value=areas[cur][0];sel.closest('.f').classList.remove('bad')}dlg.close&&dlg.close()});
   const mq=document.getElementById('kwMq');const words=areas.map(a=>'<span>'+a[0]+'</span>').join('');mq.innerHTML=words+words;
   root.querySelectorAll('[data-tabs]').forEach(t=>{const tabs=[...t.querySelectorAll('[role=tab]')];const pick=k=>tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===k);b.tabIndex=j===k?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=j!==k});
     tabs.forEach((b,k)=>{b.addEventListener('click',()=>pick(k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();pick(n)}})})});
@@ -604,6 +607,7 @@
   const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
   root.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
   const form=document.getElementById('kwForm'),box=document.getElementById('kwFm');
+  if(form){
   const need=[['kwName',v=>v.trim().length>1],['kwPhone',v=>v.replace(/\D/g,'').length>=7],['kwEmail',v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],['kwArea',v=>!!v],['kwMsg',v=>v.trim().length>3]];
   need.forEach(([id])=>document.getElementById(id).addEventListener('input',e=>e.target.closest('.f').classList.remove('bad')));
   form.addEventListener('submit',e=>{e.preventDefault();let first=null;
@@ -617,5 +621,6 @@
     box.classList.add('sent');box.scrollIntoView({behavior:'smooth',block:'center'});
     try{window.open(wa,'_blank','noopener')}catch(err){}
   });
+  }
 }
 </script>
