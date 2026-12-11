@@ -1,73 +1,81 @@
-<!-- KWC HEADER: paste into a GHL Custom JS/HTML element at the top of every page -->
+<!-- KW & CO HEADER: paste into a GHL Custom JS/HTML element at the very top of every page -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  .kwc-h{--green:#123A2E;--ink:#0F1F1A;--brass:#B4904F;--paper:#F4F5F1;--sage:#DDE6E0;font-family:'Instrument Sans',system-ui,sans-serif;position:relative;z-index:1000}
-  .kwc-h *{box-sizing:border-box;margin:0;padding:0}
-  .kwc-h a{color:inherit;text-decoration:none}
-  .kwc-h .util{background:var(--ink);color:#C9D3CD;font-size:13.5px}
-  .kwc-h .util .in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap}
-  .kwc-h .util span{display:inline-flex;gap:8px;align-items:center}
-  .kwc-h .util svg{width:14px;height:14px;stroke:var(--brass);fill:none;stroke-width:1.8}
-  .kwc-h .bar{position:relative;background:rgba(244,245,241,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(15,31,26,.08);transition:box-shadow .3s}
-  .kwc-h .bar.scrolled{position:fixed;top:0;left:0;right:0;box-shadow:0 10px 30px -18px rgba(15,31,26,.45);animation:kwcDrop .35s ease}
-  @keyframes kwcDrop{from{transform:translateY(-100%)}to{transform:none}}
-  .kwc-h .bar .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
-  .kwc-h .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
-  .kwc-h .mono{width:44px;height:44px;border-radius:50%;background:var(--green);color:#E9D9B5;display:grid;place-items:center;font-family:'Libre Caslon Display',serif;font-size:18px;letter-spacing:.5px;box-shadow:inset 0 0 0 2px var(--green),inset 0 0 0 3.5px var(--brass)}
-  .kwc-h .name{font-family:'Libre Caslon Text',serif;font-weight:700;font-size:18px;color:var(--ink);line-height:1.1}
-  .kwc-h .name small{display:block;font-family:'Instrument Sans',sans-serif;font-weight:500;font-size:12.5px;color:#5A6B64;margin-top:3px}
-  .kwc-h nav{display:flex;gap:6px}
-  .kwc-h nav a{font-size:15px;font-weight:500;color:#2B3C36;padding:10px 14px;border-radius:999px;transition:background .25s,color .25s}
-  .kwc-h nav a:hover{background:var(--sage);color:var(--ink)}
-  .kwc-h .cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;box-shadow:0 8px 22px -10px rgba(18,58,46,.8);transition:transform .25s,box-shadow .25s,background .25s}
-  .kwc-h .cta:hover{transform:translateY(-2px);background:#0E2F25;box-shadow:0 14px 28px -12px rgba(18,58,46,.9)}
-  .kwc-h .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(15,31,26,.15);background:#fff;cursor:pointer;place-items:center}
-  .kwc-h .burger span{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:.3s}
-  .kwc-h .burger span::before,.kwc-h .burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:.3s}
-  .kwc-h .burger span::before{top:-6px}.kwc-h .burger span::after{top:6px}
-  .kwc-h.open .burger span{background:transparent}.kwc-h.open .burger span::before{top:0;transform:rotate(45deg)}.kwc-h.open .burger span::after{top:0;transform:rotate(-45deg)}
-  .kwc-h .drawer{display:none}
-  .kwc-h :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-  @media(max-width:980px){
-    .kwc-h nav,.kwc-h .bar .cta{display:none}.kwc-h .burger{display:grid}
-    .kwc-h .util .in{justify-content:center;gap:16px}.kwc-h .util .hide-sm{display:none}
-    .kwc-h .drawer{display:block;max-height:0;overflow:hidden;transition:max-height .45s ease;background:var(--paper)}
-    .kwc-h.open .drawer{max-height:520px}
-    .kwc-h .drawer .in{padding:8px 24px 24px;display:grid;gap:4px}
-    .kwc-h .drawer a.l{font-family:'Libre Caslon Text',serif;font-size:22px;color:var(--ink);padding:12px 0;border-bottom:1px solid rgba(15,31,26,.1)}
-    .kwc-h .drawer .cta{justify-content:center;margin-top:14px}
+  .kwh{--gold:#C6A46A;--gold2:#E5CE9E;--ivory:#F1ECE2;--mist:#A7B3AD;font-family:'Manrope',system-ui,sans-serif;position:relative;z-index:1000}
+  .kwh *{box-sizing:border-box;margin:0;padding:0}
+  .kwh a{color:inherit;text-decoration:none}
+  .kwh .util{background:#08110E;color:var(--mist);font-size:13px;border-bottom:1px solid rgba(198,164,106,.14)}
+  .kwh .util .in{max-width:1280px;margin:0 auto;padding:9px 28px;display:flex;gap:26px;justify-content:space-between;flex-wrap:wrap}
+  .kwh .util .grp{display:flex;gap:26px;flex-wrap:wrap}
+  .kwh .util span{display:inline-flex;gap:8px;align-items:center}
+  .kwh .util svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.7}
+  .kwh .util a:hover{color:var(--gold2)}
+  .kwh .bar{background:rgba(12,23,20,.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(198,164,106,.16)}
+  .kwh .bar.fx{position:fixed;top:0;left:0;right:0;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);animation:kwhDrop .4s ease}
+  @keyframes kwhDrop{from{transform:translateY(-100%)}to{transform:none}}
+  .kwh .bar .in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:22px}
+  .kwh .logo{display:flex;align-items:center;gap:14px;margin-right:auto;color:var(--ivory)}
+  .kwh .logo svg{width:50px;height:auto;flex:none}
+  .kwh .logo .wm{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;letter-spacing:3px;line-height:1}
+  .kwh .logo .wm small{display:block;font-family:'Manrope',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:6px;color:var(--gold);margin-top:7px}
+  .kwh nav{display:flex;gap:2px}
+  .kwh nav a{position:relative;font-size:14.5px;font-weight:500;color:#D6DAD4;padding:10px 13px}
+  .kwh nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .kwh nav a:hover{color:#fff}.kwh nav a:hover::after{transform:scaleX(1)}
+  .kwh .cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#DCC08A,#B38E52);color:#14201B;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;box-shadow:0 10px 26px -12px rgba(198,164,106,.8);transition:transform .25s,box-shadow .25s}
+  .kwh .cta::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s ease}
+  .kwh .cta:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(198,164,106,.9)}.kwh .cta:hover::before{left:120%}
+  .kwh .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(198,164,106,.35);background:transparent;cursor:pointer;place-items:center}
+  .kwh .burger span,.kwh .burger span::before,.kwh .burger span::after{display:block;width:18px;height:1.6px;background:var(--gold2);transition:.3s}
+  .kwh .burger span{position:relative}
+  .kwh .burger span::before,.kwh .burger span::after{content:"";position:absolute;left:0}
+  .kwh .burger span::before{top:-6px}.kwh .burger span::after{top:6px}
+  .kwh.open .burger span{background:transparent}.kwh.open .burger span::before{top:0;transform:rotate(45deg)}.kwh.open .burger span::after{top:0;transform:rotate(-45deg)}
+  .kwh .drawer{display:none}
+  .kwh :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media(max-width:1060px){
+    .kwh nav,.kwh .bar .cta{display:none}.kwh .burger{display:grid}
+    .kwh .util .hide{display:none}.kwh .util .in{justify-content:center}
+    .kwh .drawer{display:block;max-height:0;overflow:hidden;transition:max-height .5s ease}
+    .kwh.open .drawer{max-height:600px}
+    .kwh .drawer .in{padding:6px 28px 26px;display:grid}
+    .kwh .drawer a.l{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ivory);padding:12px 0;border-bottom:1px solid rgba(198,164,106,.15)}
+    .kwh .drawer .cta{justify-content:center;margin-top:18px}
   }
-  @media(prefers-reduced-motion:reduce){.kwc-h *{transition:none!important}}
+  @media(max-width:420px){.kwh .logo .wm{font-size:21px}.kwh .logo svg{width:42px}.kwh .util .grp{gap:14px}}
+  @media(prefers-reduced-motion:reduce){.kwh *{transition:none!important;animation:none!important}}
 </style>
-<header class="kwc-h" id="kwcHeader">
+<header class="kwh" id="kwhHeader">
   <div class="util"><div class="in">
-    <span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+2349035117798">0903 511 7798</a></span>
-    <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@kwclp.com">info@kwclp.com</a></span>
-    <span class="hide-sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon to Sat, 9:00am to 8:00pm</span>
-    <span class="hide-sm"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Trinity House, Mabushi, Abuja</span>
+    <div class="grp">
+      <span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+2349035117798">0903 511 7798</a></span>
+      <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@kwclp.com">info@kwclp.com</a></span>
+    </div>
+    <div class="grp hide">
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon to Sat, 9:00am to 8:00pm</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Trinity House, Mabushi, Abuja</span>
+    </div>
   </div></div>
-  <div class="bar" id="kwcBar"><div class="in">
-    <a class="brand" href="#top" aria-label="Kehinde Wilkey &amp; Co home">
-      <span class="mono">KW</span>
-      <span class="name">Kehinde Wilkey &amp; Co<small>Legal Practitioners, Abuja</small></span>
-    </a>
+  <div class="bar" id="kwhBar"><div class="in">
+    <a class="logo" href="#top" aria-label="KW &amp; Co Law Firm, home"><svg viewBox="0 0 120 80" fill="none" stroke="#C6A46A" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="kwhClip"><path d="M30 4h60l26 22-56 50L4 26z"/></clipPath></defs><path d="M22 4h76l18 22-56 50L4 26z" stroke-width="2.4"/><path d="M22 4 4 26l28 0zM98 4l18 22H88z" stroke-width="1.8"/><g clip-path="url(#kwhClip)" stroke-width="1.7"><path d="M36 0v80"/><path d="M42 0v80"/><path d="M48 0v80"/><path d="M54 0v80"/><path d="M60 0v80"/><path d="M66 0v80"/><path d="M72 0v80"/><path d="M78 0v80"/><path d="M84 0v80"/></g></svg><span class="wm">KW &amp; CO<small>LAW FIRM</small></span></a>
     <nav aria-label="Main">
       <a href="#about">About</a><a href="#practice">Practice areas</a><a href="#team">Our lawyers</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
     </nav>
-    <a class="cta" href="https://kwclp.com/consultation-appointment">Book a free consultation</a>
-    <button class="burger" id="kwcBurger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <a class="cta" href="#consult">Book a free consultation</a>
+    <button class="burger" id="kwhBurger" aria-label="Open menu" aria-expanded="false"><span></span></button>
   </div>
-  <div class="drawer" id="kwcDrawer"><div class="in">
+  <div class="drawer"><div class="in">
     <a class="l" href="#about">About</a><a class="l" href="#practice">Practice areas</a><a class="l" href="#team">Our lawyers</a><a class="l" href="#faq">FAQs</a><a class="l" href="#contact">Contact</a>
-    <a class="cta" href="https://kwclp.com/consultation-appointment">Book a free consultation</a>
+    <a class="cta" href="#consult">Book a free consultation</a>
   </div></div></div>
 </header>
 <script>
 {
-  const h=document.getElementById('kwcHeader'),b=document.getElementById('kwcBurger'),bar=document.getElementById('kwcBar');
+  const h=document.getElementById('kwhHeader'),b=document.getElementById('kwhBurger'),bar=document.getElementById('kwhBar'),util=h.querySelector('.util');
   b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
   h.querySelectorAll('.drawer a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');b.setAttribute('aria-expanded','false')}));
-  const util=h.querySelector('.util');const onS=()=>{const f=window.scrollY>util.offsetHeight+60;if(f!==bar.classList.contains('scrolled')){h.style.minHeight=f?h.offsetHeight+'px':'';bar.classList.toggle('scrolled',f)}};window.addEventListener('scroll',onS,{passive:true});onS();
+  const onS=()=>{const f=window.scrollY>util.offsetHeight+80;if(f!==bar.classList.contains('fx')){h.style.minHeight=f?h.offsetHeight+'px':'';bar.classList.toggle('fx',f)}};
+  window.addEventListener('scroll',onS,{passive:true});onS();
 }
 </script>
