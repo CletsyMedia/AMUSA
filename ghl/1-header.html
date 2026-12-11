@@ -2,6 +2,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* GHL reset: no side padding, margins or white edges around these blocks */
+  html,body{background:#0C1714!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
+  #__nuxt,.bgCover,#preview-container,.hl_page-preview--content{background:#0C1714!important}
+  .c-section:has(.kw,.kwh,.kwf),.c-section:has(.kw,.kwh,.kwf)>.inner,
+  .c-row:has(.kw,.kwh,.kwf),.c-row:has(.kw,.kwh,.kwf)>.inner,
+  .c-column:has(.kw,.kwh,.kwf),.c-column:has(.kw,.kwh,.kwf)>.inner,
+  .c-custom-code:has(.kw,.kwh,.kwf),.custom-code-container:has(.kw,.kwh,.kwf){padding:0!important;margin:0!important;max-width:100%!important;width:100%!important;border:0!important;box-shadow:none!important;background:transparent!important}
+</style>
+<style>
+  .kwh .bar.fx{z-index:9999}
   .kwh{--gold:#C6A46A;--gold2:#E5CE9E;--ivory:#F1ECE2;--mist:#A7B3AD;font-family:'Manrope',system-ui,sans-serif;position:relative;z-index:1000}
   .kwh *{box-sizing:border-box;margin:0;padding:0}
   .kwh a{color:inherit;text-decoration:none}
@@ -79,11 +89,21 @@
   </div></div></div>
 </header>
 <script>
-{
-  const h=document.getElementById('kwhHeader'),b=document.getElementById('kwhBurger'),bar=document.getElementById('kwhBar'),util=h.querySelector('.util');
-  b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
-  h.querySelectorAll('.drawer a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');b.setAttribute('aria-expanded','false')}));
-  const onS=()=>{const f=window.scrollY>util.offsetHeight+80;if(f!==bar.classList.contains('fx')){h.style.minHeight=f?h.offsetHeight+'px':'';bar.classList.toggle('fx',f)}};
-  window.addEventListener('scroll',onS,{passive:true});onS();
-}
+(function(){
+  var done=false;
+  function init(){
+    var h=document.getElementById('kwhHeader');
+    if(!h)return;
+    if(!document.body){return setTimeout(init,30)}
+    /* if GHL placed this code in the page head (tracking code), move the header to the top of the page */
+    if(h.closest('head')){document.body.insertBefore(h,document.body.firstChild);h.querySelectorAll('style').forEach(function(st){document.head.appendChild(st)})}
+    if(done)return;done=true;
+    var b=document.getElementById('kwhBurger'),bar=document.getElementById('kwhBar'),util=h.querySelector('.util');
+    b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+    h.querySelectorAll('.drawer a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+    var onS=function(){var f=window.scrollY>util.offsetHeight+80;if(f!==bar.classList.contains('fx')){h.style.minHeight=f?h.offsetHeight+'px':'';bar.classList.toggle('fx',f)}};
+    window.addEventListener('scroll',onS,{passive:true});onS();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
