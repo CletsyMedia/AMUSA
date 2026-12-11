@@ -371,7 +371,7 @@
 </section>
 
 <!-- TEAM -->
-<script>window.kwImgFail=window.kwImgFail||function(i){var l=(i.getAttribute('data-alt')||'').split('|').filter(Boolean);if(l.length){i.setAttribute('data-alt',l.slice(1).join('|'));i.src=l[0]}else{i.parentNode.classList.add('nf');i.remove()}};</script>
+<script>window.kwImgFail=window.kwImgFail||function(i){var l=(i.getAttribute('data-alt')||'').split('|').filter(Boolean);if(l.length){i.setAttribute('data-alt',l.slice(1).join('|'));i.src=l[0]}else{var ph=i.closest('.ph');if(ph)ph.classList.add('nf');i.parentNode.remove()}};</script>
 <style>
   .kw .team-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:54px}
   .kw .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -379,10 +379,14 @@
   .kw .law:hover{border-color:rgba(198,164,106,.45);transform:translateY(-4px)}
   .kw .law>*:not(.ph){margin-left:28px;margin-right:28px}
   .kw .law .ph{position:relative;aspect-ratio:4/4.8;background:radial-gradient(circle at 50% 35%,#1E3A31,#0F1D19);margin-bottom:26px}
-  .kw .law .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.9) contrast(1.03);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .kw .law .ph .im{position:absolute;inset:0;overflow:hidden}
+  .kw .law .ph .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(16,30,26,.96));pointer-events:none}
+  .kw .law .ph img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 18%;filter:saturate(.9) contrast(1.03);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
   .kw .law:hover .ph img{transform:scale(1.05)}
-  .kw .law .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,30,26,.95));pointer-events:none}
+  
   .kw .law .ph .mono{position:absolute;left:22px;bottom:-30px;z-index:2;background:var(--bg2);border-radius:50%}
+  .kw .law .ph .soon{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-size:12.5px;font-weight:600;color:var(--mist)}
+  .kw .law .ph.nf{background:radial-gradient(circle at 50% 40%,#1F3D33,#0F1D19)}
   .kw .law .ph.nf .mono{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%) scale(1.5);background:none}
   .kw .law .plq{margin-bottom:16px;padding-top:24px}.kw .law .ph.nf+.plq{padding-top:0}
   .kw .law .mono{width:76px;height:76px;flex:none;display:grid;place-items:center}
@@ -411,19 +415,19 @@
     </div>
     <div class="team">
       <article class="law rv">
-        <div class="ph"><img src="https://storage.googleapis.com/msgsndr/0KhcKIXIV1ReFI56FfLk/media/67a61aea069cd1cb5d678d4d.jpeg" referrerpolicy="no-referrer" data-alt="https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea069cd1cb5d678d4d.jpeg|https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea069cd1cb5d678d4d.jpeg" alt="Eytuoyo Kehinde Wilkey" loading="eager" decoding="async" onerror="kwImgFail(this)"><span class="mono"><b>EK</b></span></div><div class="plq"><div><h3>Eytuoyo Kehinde Wilkey</h3><div class="role">Principal Partner</div></div></div>
+        <div class="ph"><span class="im"><img src="https://storage.googleapis.com/msgsndr/0KhcKIXIV1ReFI56FfLk/media/67a61aea069cd1cb5d678d4d.jpeg" referrerpolicy="no-referrer" data-alt="https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea069cd1cb5d678d4d.jpeg|https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea069cd1cb5d678d4d.jpeg" alt="Eytuoyo Kehinde Wilkey" loading="eager" decoding="async" onerror="kwImgFail(this)"></span><span class="mono"><b>EK</b></span></div><div class="plq"><div><h3>Eytuoyo Kehinde Wilkey</h3><div class="role">Principal Partner</div></div></div>
         <div class="tags"><span>Commercial law</span><span>Litigation</span><span>Taxation</span><span>IP</span></div>
         <p class="sum">Over 10 years advising high net worth individuals, corporate organisations, embassies and oil and gas companies.</p>
         <details><summary>Read full profile</summary><p>LL.B, Kwame Nkrumah University of Science and Technology, Kumasi (2008). Called to the Nigerian Bar after the Nigerian Law School, Abuja (2010). Formerly an Associate at Kanu G. Agabi SAN &amp; Associates and with Babajide Koku &amp; Co. His practice spans commercial law, litigation, corporate law, taxation, dispute resolution, intellectual property, due diligence, trademark registration and property management. He also volunteers with foundations that help less privileged people gain access to education.</p></details>
       </article>
       <article class="law rv d1">
-        <div class="ph"><img src="https://storage.googleapis.com/msgsndr/0KhcKIXIV1ReFI56FfLk/media/67a61aea4325e196a8534069.jpeg" referrerpolicy="no-referrer" data-alt="https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea4325e196a8534069.jpeg|https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea4325e196a8534069.jpeg" alt="Teresa Achi Aboh" loading="eager" decoding="async" onerror="kwImgFail(this)"><span class="mono"><b>TA</b></span></div><div class="plq"><div><h3>Teresa Achi Aboh</h3><div class="role">Counsel</div></div></div>
+        <div class="ph"><span class="im"><img src="https://storage.googleapis.com/msgsndr/0KhcKIXIV1ReFI56FfLk/media/67a61aea4325e196a8534069.jpeg" referrerpolicy="no-referrer" data-alt="https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea4325e196a8534069.jpeg|https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/67a61aea4325e196a8534069.jpeg" alt="Teresa Achi Aboh" loading="eager" decoding="async" onerror="kwImgFail(this)"></span><span class="mono"><b>TA</b></span></div><div class="plq"><div><h3>Teresa Achi Aboh</h3><div class="role">Counsel</div></div></div>
         <div class="tags"><span>Litigation</span><span>Dispute resolution</span><span>Property law</span></div>
         <p class="sum">Over 10 years of practice with a focus on international commercial law. Currently Head of Legal at Arila Business Management Ltd.</p>
         <details><summary>Read full profile</summary><p>Called to the Nigerian Bar in 2015. Bachelor of Law from the University of Wales, Cardiff and Master's degree from the University of Surrey, Guildford, United Kingdom. Previously a legal assistant at Prowess Energy Ltd, advising on and reviewing major contracts, and legal counsel at O.J Aboje &amp; Co.</p></details>
       </article>
       <article class="law rv d2">
-        <div class="ph"><img src="https://storage.googleapis.com/msgsndr/0KhcKIXIV1ReFI56FfLk/media/bf09f6b0-9d1c-4302-b1b1-9f07c581f17f.png" referrerpolicy="no-referrer" data-alt="https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/bf09f6b0-9d1c-4302-b1b1-9f07c581f17f.png|https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/0KhcKIXIV1ReFI56FfLk/media/bf09f6b0-9d1c-4302-b1b1-9f07c581f17f.png" alt="Nnamdi Anierobi" loading="eager" decoding="async" onerror="kwImgFail(this)"><span class="mono"><b>NA</b></span></div><div class="plq"><div><h3>Nnamdi Anierobi</h3><div class="role">Counsel</div></div></div>
+        <div class="ph nf"><span class="mono"><b>NA</b></span><span class="soon">Photo coming soon</span></div><div class="plq"><div><h3>Nnamdi Anierobi</h3><div class="role">Counsel</div></div></div>
         <div class="tags"><span>Transport</span><span>Maritime</span><span>Corporate</span><span>Infrastructure</span></div>
         <p class="sum">Admitted to the Nigerian Bar in 2009, with deep experience in maritime litigation and regulatory work.</p>
         <details><summary>Read full profile</summary><p>LLB, London South Bank University (2007). Advises on transport, corporate, infrastructure and telecommunications matters, including due diligence, contract review and work with regulators. Handled ferry and charter operator licensing for the Lagos State Waterways Authority, and served on secondment as an attorney with Oando Energy Resources Plc, managing compliance, asset registers and title perfection.</p></details>
